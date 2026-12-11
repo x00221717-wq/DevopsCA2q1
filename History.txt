@@ -1,0 +1,55 @@
+1  git push -u origin main
+    2  git remote remove origin
+    3  git remote add origin https://github.com/x00221717-wq/week9
+    4  git branch -M main
+    5  git push -u origin main
+    6  ls -la
+    7  ls -la .github/workflows/
+    8  git status
+    9  git add .github/workflows/basictests.yml
+   10  git commit -m "Add validate-data.sh and github actions workflows"
+   11  git push
+   12  nano basictests.yaml
+   13  nano basictests.yml
+   14  git add .github/workflows/basictests.yml
+   15  git commit -m "Updated basictests.yml"
+   16  nano basictests.yml
+   17  gh issue create --title "create test branch and update validation" -- label "enhancement" --assignee "@x002>
+   18  gh issue create --title "create test branch and update validation" --label "enhancement" --assignee "@x0022>
+   19  git branch -b test
+   20  git checkout -b test
+   21  sed -i 's/15/20/' validate-data.sh
+   22  git add validate-data.sh
+   23  git commit -m "Increase max name length to 20"
+   24  git push -u origin test
+   25  history > history.txt
+   26  ls
+   27  git add history.txt
+   28  git commit -m "add cleaned lab9 history"
+   29  git push
+   30  git checkout main
+   31  git merge test
+   32  git push origin main
+   33  git pull origin main --no-rebase
+   34  git push origin main
+   35  cd year
+   36  cd databases
+   37  cd database
+   38  clear
+   39  ls
+   40  docker pull cassandra:latest
+   41  docker network create cassandra
+   42  ls
+   43  docker run --rm -d --name cassandra --hostname cassandra --network cassandra cassandra
+   44  CREATE KEYSPACE IF NOT EXISTS store WITH REPLICATION =
+   45  { 'class' : 'SimpleStrategy',; 'replication_factor' : '1'; };
+   46  CREATE TABLE IF NOT EXISTS store.shopping_cart (
+   47  );
+   48  INSERT INTO store.shopping_cart
+   49  clear
+   50  nano data.cql
+   51  docker run --rm --network cassandra -v "$(pwd)/data.cql:/scripts/data.cql" -e CQLSH_HOST=cassandra -e CQLSH>
+   52  docker run --rm -it --network \ cassandra nuvo/docker-cqlsh cqlsh cassandra \9042 --cqlversion='3.4.7'
+   53  docker run --rm -it --network cassandra nuvo/docker-cqlsh cqlsh cassandra 9042 --cqlversion='3.4.7'
+   54  docker run --name cassandra-lab -p 9042:9042 -d cassandra:latest
+   55  docker exec -it cassandra-lab cqlsh
